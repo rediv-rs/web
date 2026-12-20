@@ -1,15 +1,15 @@
 # Rediv web
 
-Oficiální prezentační web projektu [Rediv](https://github.com/rediv-rs/rediv-rs), malého SDK pro webová a desktopová rozhraní v Rustu.
+Official presentation website for [Rediv](https://github.com/rediv-rs/rediv-rs), a small SDK for web and desktop interfaces in Rust.
 
-## Vývoj
+## Development
 
 ```sh
 bun install
 bun run dev
 ```
 
-Další příkazy:
+More commands:
 
 ```sh
 bun run test
@@ -24,8 +24,8 @@ bun run build
 - React
 - Tailwind CSS
 
-## Samostatný statický web
+## Standalone static website
 
-`bun run build:static` kdykoliv vytvoří `dist/index.html`, `dist/global.css` a `dist/script.js` ze stejného obsahu jako živý web. Export se spouští také po úspěšném `bun run build`.
+`bun run build:static` creates `dist/index.html`, `dist/global.css` and `dist/script.js` from the same content as the live website at any time. The export also runs after a successful `bun run build`.
 
-Tyto tři soubory nahrajte společně na běžný statický hosting. Export nepotřebuje serverový runtime ani React v prohlížeči. Webové fonty se načítají z Google Fonts; bez internetu se použije systémový font. Kopírování příkazů vyžaduje HTTPS nebo localhost, jinak stránka nabídne ruční kopírování.
+Upload these three files together to any static hosting. The export needs no server runtime and no React in the browser. Web fonts load from Google Fonts; without internet access the system font is used. Copying commands requires HTTPS or localhost, otherwise the page offers manual copying.
