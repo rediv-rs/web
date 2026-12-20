@@ -11,7 +11,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "build:static": "bun run scripts/export-static.tsx",
+    "postbuild": "bun run build:static"
   },
   "overrides": {
     "rolldown": "1.2.1",
