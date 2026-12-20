@@ -17,14 +17,14 @@ const css = rawCss.slice(rawCss.indexOf(":root {")) + `
 const body = renderToStaticMarkup(<RedivPage />);
 const icon = await readFile(resolve(root, "public/favicon.svg"), "utf8");
 const html = `<!DOCTYPE html>
-<html lang="cs">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rediv — Rust, který můžete vidět.</title>
-<meta name="description" content="Otevřený SDK pro webová a desktopová rozhraní v Rustu. Poznejte .rsx šablony, WebAssembly a první kroky s Rediv.">
-<meta property="og:title" content="Rediv — Rust, který můžete vidět.">
-<meta property="og:description" content="Jeden jazyk. Web i desktop. Objevte experimentální SDK Rediv.">
+<title>Rediv — Rust you can see.</title>
+<meta name="description" content="An open SDK for web and desktop interfaces in Rust. Meet .rsx templates, WebAssembly and your first steps with Rediv.">
+<meta property="og:title" content="Rediv — Rust you can see.">
+<meta property="og:description" content="One language. Web and desktop. Discover the experimental Rediv SDK.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
@@ -42,18 +42,18 @@ const openIcon = menu ? menu.innerHTML : "";
 function closeMenu() {
   navigation?.classList.remove("is-open");
   menu?.setAttribute("aria-expanded", "false");
-  menu?.setAttribute("aria-label", "Otevřít navigaci");
+  menu?.setAttribute("aria-label", "Open navigation");
   if (menu) menu.innerHTML = openIcon;
 }
 menu?.addEventListener("click", () => {
   const opened = navigation?.classList.toggle("is-open") ?? false;
   menu.setAttribute("aria-expanded", String(opened));
-  menu.setAttribute("aria-label", opened ? "Zavřít navigaci" : "Otevřít navigaci");
+  menu.setAttribute("aria-label", opened ? "Close navigation" : "Open navigation");
   menu.innerHTML = opened ? '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>' : openIcon;
 });
 navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
-const copy = document.querySelector('[aria-label="Zkopírovat příkaz"]');
+const copy = document.querySelector('[aria-label="Copy command"]');
 const status = document.querySelector('[role="status"]');
 if (copy) {
   copy.disabled = false;
@@ -61,10 +61,10 @@ if (copy) {
     const command = document.querySelector(".command-row code")?.textContent ?? "";
     try {
       await navigator.clipboard.writeText(command);
-      if (status) status.textContent = "Příkaz zkopírován.";
+      if (status) status.textContent = "Command copied.";
       copy.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg>';
     } catch {
-      if (status) status.textContent = "Kopírování není dostupné. Označte příkaz a zkopírujte ho ručně.";
+      if (status) status.textContent = "Copying is not available. Select the command and copy it manually.";
     }
   });
 }
@@ -74,4 +74,4 @@ await Promise.all([
   writeFile(resolve(output, "global.css"), css),
   writeFile(resolve(output, "script.js"), script),
 ]);
-console.log("Vytvořeno: dist/index.html, dist/global.css, dist/script.js");
+console.log("Created: dist/index.html, dist/global.css, dist/script.js");

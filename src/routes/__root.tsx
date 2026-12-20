@@ -77,13 +77,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Rediv — rozhraní v Rustu" },
-      { name: "description", content: "Otevřený SDK pro webová a desktopová rozhraní v Rustu." },
+      { title: "Rediv — interfaces in Rust" },
+      { name: "description", content: "An open SDK for web and desktop interfaces in Rust." },
       { name: "author", content: "Rediv" },
-      { property: "og:title", content: "Rediv — rozhraní v Rustu" },
+      { property: "og:title", content: "Rediv — interfaces in Rust" },
       {
         property: "og:description",
-        content: "Otevřený SDK pro webová a desktopová rozhraní v Rustu.",
+        content: "An open SDK for web and desktop interfaces in Rust.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="cs">
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
